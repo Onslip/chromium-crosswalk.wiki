@@ -1,4 +1,4 @@
-This is just a short instruction of building Chromium so you should read the full instructions at the link in each section.
+This is a cheat sheet for building Chromium so you should read the full instructions at the link in each section.
 
 ## Install deptools
 The depot_tools package includes gclient, gcl, git-cl, repo, and others.
