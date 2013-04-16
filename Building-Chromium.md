@@ -1,0 +1,86 @@
+This is just a short instruction of building Chromium so you should read the full instructions at the link in each section.
+
+## Install deptools
+The depot_tools package includes gclient, gcl, git-cl, repo, and others.
+
+1. Fetch depot_tools: git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git
+2. Add depot_tools to your PATH:
+
+<pre>
+ $ export PATH="$PATH":`pwd`/depot_tools
+</pre>
+* http://dev.chromium.org/developers/how-tos/install-depot-tools
+
+## Get Chromium code using git
+
+<pre>
+ $ git config --global user.name "My Name"
+ $ git config --global user.email "my.name@intel.com"
+ $ git config --global core.autocrlf false
+ $ git config --global core.filemode false
+ $ git config --global core.deltaBaseCacheLimit 1G 
+
+ $ mkdir ~/git/chromium
+ $ cd ~/git/chromium
+
+ $ gclient config --spec 'solutions = [{u'"'"'managed'"'"': True, u'"'"'name'"'"': u'"'"'src'"'"', u'"'"'url'"'"': u'"'"'https://chromium.googlesource.com/chromium/src.git'"'"', u'"'"'custom_deps'"'"': {}, u'"'"'deps_file'"'"': u'"'"'.DEPS.git'"'"', u'"'"'safesync_url'"'"': u'"'"''"'"', u'"'"'custom_vars'"'"': {u'"'"'webkit_rev'"'"': u'"'"''"'"'}}]'
+
+ $ fetch blink --nosvn=True
+</pre>
+* https://code.google.com/p/chromium/wiki/UsingGit
+
+## Bootstrap notes for Ubuntu
+* Make sure your dependencies are up to date by running the install-build-deps.sh script:
+<pre>
+ $ cd ~/git/chromium/src
+ $ sudo build/install-build-deps.sh
+</pre>
+
+## Build chromium
+<pre>
+ $ rm -rf out/Debug
+ $ export GYP_GENERATORS='ninja'
+ $ build/gyp_chromium -D component=shared_library
+ $ ninja -C out/Debug chrome
+</pre>
+
+### Dealing with gcc warnings
+By default we fail to build if there are any compiler warnings. If you're getting warnings, can't build because of that, but just want to get things done, you can specify -Dwerror= to turn that off:
+* one-off
+: build/gyp_chromium -Dwerror=
+* via variable
+: export GYP_DEFINES="werror="
+
+
+* http://code.google.com/p/chromium/wiki/LinuxBuildInstructions#gyp_%28configuring%29
+
+## Updating the code
+First you need to make sure you are in the master branch.
+<pre>
+ $ cd src
+ $ git checkout master
+ $ git pull  (only chromium code)
+</pre>
+If you want to update third party tools, use gclient sync
+ 
+Updating can be extremely slow with a limited number of jobs, --jobs=16 helps make it less painful.
+<pre>
+  gclient sync --jobs=16
+</pre>
+## Running Chromium
+<pre>
+ $ cd ~/git/chromium/src
+ $ out/Debug/chrome
+</pre>
+
+## Contributing your patches
+* http://dev.chromium.org/developers/contributing-code
+
+note: You should add your name & email into the AUTHORS file for your first patch.
+https://codereview.chromium.org/13818036/patch/1/2
+
+## References
+
+ * http://www.chromium.org/blink/conversion-cheatsheet
+ * https://code.google.com/p/chromium/wiki/LinuxBuildInstructions
+ * https://code.google.com/p/chromium/wiki/LinuxFasterBuilds
