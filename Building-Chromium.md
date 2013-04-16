@@ -24,10 +24,27 @@ The depot_tools package includes gclient, gcl, git-cl, repo, and others.
  $ cd ~/git/chromium
 
  $ gclient config --spec 'solutions = [{u'"'"'managed'"'"': True, u'"'"'name'"'"': u'"'"'src'"'"', u'"'"'url'"'"': u'"'"'https://chromium.googlesource.com/chromium/src.git'"'"', u'"'"'custom_deps'"'"': {}, u'"'"'deps_file'"'"': u'"'"'.DEPS.git'"'"', u'"'"'safesync_url'"'"': u'"'"''"'"', u'"'"'custom_vars'"'"': {u'"'"'webkit_rev'"'"': u'"'"''"'"'}}]'
+</pre>
 
+### Initial checkout
+<pre>
  $ fetch blink --nosvn=True
 </pre>
 * https://code.google.com/p/chromium/wiki/UsingGit
+
+### Updating the code
+First you need to make sure you are in the master branch.
+<pre>
+ $ cd src
+ $ git checkout master
+ $ git pull  (only chromium code)
+</pre>
+If you want to update third party tools, use gclient sync
+ 
+Updating can be extremely slow with a limited number of jobs, --jobs=16 helps make it less painful.
+<pre>
+  gclient sync --jobs=16
+</pre>
 
 ## Bootstrap notes for Ubuntu
 * Make sure your dependencies are up to date by running the install-build-deps.sh script:
@@ -54,19 +71,7 @@ By default we fail to build if there are any compiler warnings. If you're gettin
 
 * http://code.google.com/p/chromium/wiki/LinuxBuildInstructions#gyp_%28configuring%29
 
-## Updating the code
-First you need to make sure you are in the master branch.
-<pre>
- $ cd src
- $ git checkout master
- $ git pull  (only chromium code)
-</pre>
-If you want to update third party tools, use gclient sync
- 
-Updating can be extremely slow with a limited number of jobs, --jobs=16 helps make it less painful.
-<pre>
-  gclient sync --jobs=16
-</pre>
+
 ## Running Chromium
 <pre>
  $ cd ~/git/chromium/src
