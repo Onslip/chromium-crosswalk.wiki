@@ -79,6 +79,23 @@ By default we fail to build if there are any compiler warnings. If you're gettin
 </pre>
 
 ## Contributing your patches
+<pre>
+ $ cd ~/git/chromium/src/third_party/WebKit
+ $ git branch myChange
+ $ git checkout myChange
+ $ vi Source/WebCore/editing/FrameSelection.cpp  (editing)
+ $ git commit
+ $ git cl upload 
+</pre>
+This will open your text editor.  Write your patch description as follows:
+<pre>
+We need to change the caret color according to the lightness of the background color. 
+BUG=232188
+TEST=Follow the bug description.
+</pre>
+
+Add the suggested OWNERS to the reviwers field.
+
 * http://dev.chromium.org/developers/contributing-code
 
 note: You should add your name & email into the AUTHORS file for your first patch.
