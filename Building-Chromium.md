@@ -94,7 +94,7 @@ BUG=232188
 TEST=Follow the bug description.
 </pre>
 
-Then, you will find suggested owners in the output message of the above command.
+Then, you will find suggested owners in the output of running "git cl upload".
 Add the suggested owners to the Reviewers field after clicking the Edit issue button.
 
 * http://dev.chromium.org/developers/contributing-code
