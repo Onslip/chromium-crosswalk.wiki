@@ -94,7 +94,8 @@ BUG=232188
 TEST=Follow the bug description.
 </pre>
 
-Add the suggested OWNERS to the reviwers field.
+Then, you will find suggested owners in the output message of the above command.
+Add the suggested owners to the Reviewers field after clicking the Edit issue button.
 
 * http://dev.chromium.org/developers/contributing-code
 
