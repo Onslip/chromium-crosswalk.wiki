@@ -97,15 +97,15 @@ TEST=Follow the bug description.
 Then, you will find suggested owners in the output of running "git cl upload".
 Add the suggested owners to the Reviewers field after clicking the Edit issue button.
 
+Note: You should add your name & email into the AUTHORS file for your first patch.
+https://codereview.chromium.org/13818036/patch/1/2
+
 ## Updating your patch
 You can update your patch on an already uploaded CL by running "git cl upload" again, but sometimes it create a new issue. In this case, you need to run git cl issue as follows:
  $ git cl issue 14098003 (issue number)
  $ git cl upload
 
 * http://dev.chromium.org/developers/contributing-code
-
-note: You should add your name & email into the AUTHORS file for your first patch.
-https://codereview.chromium.org/13818036/patch/1/2
 
 ## References
 
