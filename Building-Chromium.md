@@ -102,9 +102,10 @@ https://codereview.chromium.org/13818036/patch/1/2
 
 ## Updating your patch
 You can update your patch on an already uploaded CL by running "git cl upload" again, but sometimes it create a new issue. In this case, you need to run git cl issue as follows:
+<pre>
  $ git cl issue 14098003 (issue number)
  $ git cl upload
-
+</pre>
 * http://dev.chromium.org/developers/contributing-code
 
 ## References
