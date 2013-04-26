@@ -97,7 +97,7 @@ TEST=Follow the bug description.
 Then, you will find suggested owners in the output of running "git cl upload".
 Add the suggested owners to the Reviewers field after clicking the Edit issue button.
 
-== Updating your patch ==
+## Updating your patch
 You can update your patch on an already uploaded CL by running "git cl upload" again, but sometimes it create a new issue. In this case, you need to run git cl issue as follows:
  $ git cl issue 14098003 (issue number)
  $ git cl upload
