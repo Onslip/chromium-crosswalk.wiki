@@ -113,8 +113,9 @@ You can update your patch on an already uploaded CL by running "git cl upload" a
 $ ninja -C ./ all_webkit DumpRenderTree
 $ Xvfb :4 -screen 0 1024x768x24
 src/third_party/WebKit$ DISPLAY=:4 Tools/Scripts/run-webkit-tests --debug
-https://code.google.com/p/chromium/wiki/LayoutTestsLinux
 </pre>
+https://code.google.com/p/chromium/wiki/LayoutTestsLinux
+
 ## References
 
  * http://www.chromium.org/blink/conversion-cheatsheet
