@@ -109,12 +109,13 @@ You can update your patch on an already uploaded CL by running "git cl upload" a
 * http://dev.chromium.org/developers/contributing-code
 
 ## Running Layout Test
-
-## References
-<pre>
 $ ninja -C ./ all_webkit DumpRenderTree
 $ Xvfb :4 -screen 0 1024x768x24
 src/third_party/WebKit$ DISPLAY=:4 Tools/Scripts/run-webkit-tests --debug
+https://code.google.com/p/chromium/wiki/LayoutTestsLinux
+## References
+<pre>
+
 </pre>
  * http://www.chromium.org/blink/conversion-cheatsheet
  * https://code.google.com/p/chromium/wiki/LinuxBuildInstructions
