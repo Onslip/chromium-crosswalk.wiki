@@ -114,6 +114,13 @@ $ ninja -C ./ all_webkit DumpRenderTree
 $ Xvfb :4 -screen 0 1024x768x24
 src/third_party/WebKit$ DISPLAY=:4 Tools/Scripts/run-webkit-tests --debug
 </pre>
+
+How to debug layout test
+<pre>
+$ gdb --args /home/joone/git/chromium/src/out/Debug/content_shell --dump-render-tree --no-sandbox --single-
+process fast/events/before-unload-returnValue.html
+</pre>
+
 https://code.google.com/p/chromium/wiki/LayoutTestsLinux
 
 ## References
